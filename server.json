@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.allenwu-blip/finalsprint-mcp",
+  "title": "FinalSprint",
+  "description": "Set up an exam review course from a student's own course files; returns one link to open it.",
+  "repository": {
+    "url": "https://github.com/allenwu-blip/finalsprint-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://finalsprint.pages.dev",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "finalsprint-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "FINALSPRINT_BASE_URL",
+          "description": "FinalSprint server (default https://finalsprint.pages.dev). Only change it for testing.",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

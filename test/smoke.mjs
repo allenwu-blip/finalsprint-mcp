@@ -1,0 +1,45 @@
+// Drives the server over stdio like an AI client would. Usage:
+//   FINALSPRINT_BASE_URL=http://localhost:8802 node test/smoke.mjs <small.pdf> <big.pdf> <slides.pptx> [photo.heic]
+// Makes ONE project on that server (it counts toward the daily limit), uploads the two PDFs, gets a claim link.
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { fileURLToPath } from 'node:url';
+const [small, big, pptx, heic] = process.argv.slice(2);
+const here = fileURLToPath(new URL('..', import.meta.url));
+const t = new StdioClientTransport({ command: process.execPath, args: [here + 'index.js'], env: { ...process.env } });
+const c = new Client({ name: 'smoke-test', version: '1.0' });
+await c.connect(t);
+let pass = 0, fail = 0;
+const ok = (n, cond, info = '') => { cond ? pass++ : fail++; console.log(`${cond ? 'PASS' : 'FAIL'}  ${n}${info ? '  — ' + info.replace(/\n/g, ' | ').slice(0, 220) : ''}`); };
+const call = async (name, args) => { const r = await c.callTool({ name, arguments: args }); return { err: !!r.isError, text: r.content.map((x) => x.text).join('\n') }; };
+const tools = (await c.listTools()).tools.map((x) => x.name).sort();
+ok('5 tools listed', tools.join(',') === 'finalsprint_check_files,finalsprint_create_project,finalsprint_get_claim_link,finalsprint_project_status,finalsprint_upload_file', tools.join(','));
+const ins = c.getInstructions() || '';
+ok('server instructions sent (workflow, rights question)', ins.includes('THE JOB, IN ORDER') && ins.includes('Do you have the right to upload'));
+const chk = await call('finalsprint_check_files', { paths: [small, big, pptx, ...(heic ? [heic] : []), '/no/such/file.pdf'] });
+ok('check: 2 ready, pptx export_to_pdf, missing not_found', chk.text.startsWith('2 of ') && /export_to_pdf/.test(chk.text) && /not_found/.test(chk.text) && (!heic || /JPG/.test(chk.text)), chk.text);
+const past = await call('finalsprint_create_project', { exam_date: '2020-01-01' });
+ok('past exam date refused locally', past.err && /in the past/.test(past.text));
+const cr = await call('finalsprint_create_project', { exam_date: '2026-12-21', exam_time: '09:00', language: 'English' });
+const id = cr.text.match(/project_id (\S+)/)?.[1];
+ok('project created', !cr.err && !!id && !/key/i.test(cr.text.replace('Next:', '')), cr.text);
+const nr = await call('finalsprint_upload_file', { project_id: id, file_path: small, student_confirmed_rights: false });
+ok('rights false: nothing uploaded, asks the question', nr.err && /Nothing uploaded/.test(nr.text));
+const pp = await call('finalsprint_upload_file', { project_id: id, file_path: pptx, student_confirmed_rights: true });
+ok('pptx refused before any network call, says export to PDF', pp.err && /export it to PDF/i.test(pp.text), pp.text);
+const u1 = await call('finalsprint_upload_file', { project_id: id, file_path: small, student_confirmed_rights: true });
+ok('small PDF uploaded', !u1.err && /^Uploaded/.test(u1.text), u1.text);
+const t0 = Date.now();
+const u2 = await call('finalsprint_upload_file', { project_id: id, file_path: big, student_confirmed_rights: true });
+ok('big PDF uploaded with page text', !u2.err && /^Uploaded .*: \d+ page/.test(u2.text), `${u2.text} (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
+const st = await call('finalsprint_project_status', { project_id: id });
+ok('status: 2 files, not opened', !st.err && /Files \(2\)/.test(st.text) && /Opened by the student: no/.test(st.text), st.text);
+const ln = await call('finalsprint_get_claim_link', { project_id: id });
+const url = ln.text.match(/https?:\/\/\S+\/c\/[\w-]{40,}/)?.[0];
+ok('claim link returned', !ln.err && !!url, ln.text);
+const list = await call('finalsprint_project_status', {});
+ok('status with no id lists this project', list.text.includes(id));
+console.log(`CLAIM_URL ${url}`);
+console.log(`${pass} passed, ${fail} failed`);
+await c.close();
+process.exit(fail ? 1 : 0);

@@ -1,0 +1,46 @@
+{
+  "name": "finalsprint-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for FinalSprint: your AI sets up an exam review course from your own course files (PDF, notes, images) and hands you one link to open it. Free preview, nothing to install on the website side.",
+  "type": "module",
+  "bin": {
+    "finalsprint-mcp": "index.js"
+  },
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "lib/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node test/files.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "exam",
+    "final-exam",
+    "study",
+    "review",
+    "flashcards",
+    "practice-questions",
+    "students"
+  ],
+  "homepage": "https://finalsprint.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/allenwu-blip/finalsprint-mcp.git"
+  },
+  "license": "MIT",
+  "mcpName": "io.github.allenwu-blip/finalsprint-mcp",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "unpdf": "^3.0.0",
+    "zod": "^3.25.76"
+  }
+}
