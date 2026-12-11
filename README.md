@@ -19,28 +19,37 @@ the outline of the whole course and all of unit 1, with practice questions.
   stopped before upload with the exact menu path to export them as PDF.
 
 I built this and tested it with Claude Code. For Claude Desktop there is a
-one-file installer (below); I checked that the bundle runs and lists its tools,
-but I haven't clicked through the install on every system yet. Cursor and other
-clients that run local (stdio) servers should work too; not tested yet.
+one-file installer (below). I checked that the bundle starts and lists its
+tools, but I haven't done a real install in Claude Desktop yet, so tell me if it
+fails. Cursor and other clients that run local (stdio) servers should work too;
+not tested yet.
 
 ## Install in Claude Desktop
 
 1. Download
    [finalsprint-mcp-0.1.0.mcpb](https://github.com/allenwu-blip/finalsprint-mcp/releases/download/v0.1.0/finalsprint-mcp-0.1.0.mcpb)
    (from the [v0.1.0 release](https://github.com/allenwu-blip/finalsprint-mcp/releases/tag/v0.1.0)).
-2. Double-click the file. Claude Desktop opens and asks to install
-   **FinalSprint**. Press **Install**.
-   If double-clicking doesn't open Claude Desktop, go to **Settings →
-   Extensions → Advanced settings → Install Extension…** and pick the file.
-3. Start a new chat and ask for a review site (see "Try it" below).
+2. Double-click the file. Claude Desktop opens and asks whether to install
+   **FinalSprint**. Confirm the install. It's the same on Mac and Windows.
+   If double-clicking doesn't open Claude Desktop, open Claude Desktop's
+   **Settings → Extensions → Advanced settings → Install Extension…** and pick
+   the file.
+3. Check it worked: in **Settings → Extensions**, FinalSprint is in the list.
+   If it has an on/off switch, make sure it's on.
+4. Start a new chat and ask: "What FinalSprint tools do you have?" Claude
+   should name five tools, starting with `finalsprint_check_files`. Then ask
+   for a review site (see "Try it" below).
 
-You don't need to install Node.js for this: Claude Desktop runs extensions with
-its built-in Node.js. Nothing to configure.
+You don't need to install Node.js for this; Claude Desktop runs extensions with
+its own built-in Node.js. Only if FinalSprint fails to start: in **Settings →
+Extensions → Advanced settings**, turn on **Use built-in Node.js for MCP**, or
+install Node.js 20 or newer and restart Claude Desktop.
 
 ## Other ways to install
 
-Needs Node.js 20 or newer. There is no npm package yet; it comes in 0.1.1.
-Until then these commands install straight from this GitHub repo.
+These need Node.js 20 or newer (the Claude Desktop installer above doesn't).
+There is no npm package yet; it comes in 0.1.1. Until then these commands
+install straight from this GitHub repo.
 
 **Claude Code**
 
@@ -68,6 +77,7 @@ block if you'd rather not use the installer):
 > My stats final is Friday Dec 18 at 9am. Can you turn the lecture slides in
 > ~/Downloads/stats into a review site?
 
+Use your own folder (on Windows, something like `C:\Users\you\Downloads\stats`).
 Your assistant will check the files, ask whether you have the right to upload
 them for your own study, upload them, and reply with a link like
 `https://finalsprint.pages.dev/c/…`. Open it, press **Open my course**, then
