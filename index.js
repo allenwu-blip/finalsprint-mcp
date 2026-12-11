@@ -13,7 +13,7 @@ const BASE = (process.env.FINALSPRINT_BASE_URL || 'https://finalsprint.pages.dev
 const WEB = `${BASE}/app`;
 const UA = `finalsprint-mcp/${VERSION}`;
 
-const BUTTONS = `Button names, by the page's language: English: "Open my course", then "Draft my outline", then "Looks right, continue" (this starts the free preview). Chinese: 「打开我的课程」「生成我的大纲」「没问题，继续」. Japanese, Korean and Spanish pages: the first button is in English; then アウトラインを作る / これでよいので続ける, 내 개요 만들기 / 좋아요, 계속, Crear mi esquema / Se ve bien, continuar.`;
+const BUTTONS = `Button names, by the page's language: English: "Open my course", then "Draft my outline", then "Looks right, continue" (this starts the free preview). Chinese: 「打开我的课程」「生成我的大纲」「没问题，继续」. Japanese, Korean and Spanish pages: the first button is in English; then アウトラインを作る / これでよいので続ける, 내 개요 만들기 / 좋아요, 계속, Crear mi esquema / Se ve bien, continuar. If the browser is signed in to a paid FinalSprint account, the first button reads "Add to my account" (Chinese 「加进我的账号」) instead of "Open my course".`;
 const INSTRUCTIONS = `FinalSprint (${BASE}) turns a student's own course files (lecture slides saved as PDF, notes, past exams, photos of the board) into a review website for ONE final exam: short lessons, about 40 practice questions per unit, a predicted final taken as a timed mock exam, flashcards, a cheat sheet and a day-by-day plan up to the exam date. The free preview (the outline of the whole course plus all of unit 1) costs nothing and needs no card.
 
 These tools only set the course up and upload the files. They never start the AI on the server and never pay for anything. The student opens one link in their own browser and FinalSprint builds the preview there (about 3 to 5 minutes).
@@ -190,7 +190,7 @@ The link works once and for ${24} hours. Opening it only shows a page; the cours
 Asking again before the student opened it gives a new link and the old one stops working. Use that if the student lost the link or it expired. Do not create a new project for that.
 
 Never open, fetch or press the link yourself, and do not shorten or change it.
-Good result: you give the student the link exactly as returned and say, in their language: open it on a computer; press "Open my course"; press "Draft my outline" and check it; press "Looks right, continue" for the free preview (about 3 to 5 minutes, free, no card). Quote the button names as the student will see them (the result lists them for each page language). If they are signed in to FinalSprint in that browser already, that account is kept and they can switch back on the page it shows.`,
+Good result: you give the student the link exactly as returned and say, in their language: open it on a computer; press "Open my course"; press "Draft my outline" and check it; press "Looks right, continue" for the free preview (about 3 to 5 minutes, free, no card). Quote the button names as the student will see them (the result lists them for each page language). If that browser is signed in to a paid FinalSprint account, the first button reads "Add to my account" and the course goes into that account, so their plan covers it (a small button below puts it in a new free account instead). If it is signed in to a free account, that account is kept and they can switch back on the page it shows.`,
   inputSchema: { project_id: z.string().min(6).max(40).describe('From finalsprint_create_project.') },
   annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
 }, async ({ project_id }) => {
