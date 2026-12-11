@@ -18,12 +18,29 @@ the outline of the whole course and all of unit 1, with practice questions.
   a file, images 5 MB, 20 files a course. PowerPoint, Keynote and Word files are
   stopped before upload with the exact menu path to export them as PDF.
 
-Tested with Claude Code. Any MCP client that runs local (stdio) servers should
-work, including Claude Desktop and Cursor; those are not tested yet.
+I built this and tested it with Claude Code. For Claude Desktop there is a
+one-file installer (below); I checked that the bundle runs and lists its tools,
+but I haven't clicked through the install on every system yet. Cursor and other
+clients that run local (stdio) servers should work too; not tested yet.
 
-## Install
+## Install in Claude Desktop
 
-Needs Node.js 20 or newer.
+1. Download
+   [finalsprint-mcp-0.1.0.mcpb](https://github.com/allenwu-blip/finalsprint-mcp/releases/download/v0.1.0/finalsprint-mcp-0.1.0.mcpb)
+   (from the [v0.1.0 release](https://github.com/allenwu-blip/finalsprint-mcp/releases/tag/v0.1.0)).
+2. Double-click the file. Claude Desktop opens and asks to install
+   **FinalSprint**. Press **Install**.
+   If double-clicking doesn't open Claude Desktop, go to **Settings →
+   Extensions → Advanced settings → Install Extension…** and pick the file.
+3. Start a new chat and ask for a review site (see "Try it" below).
+
+You don't need to install Node.js for this: Claude Desktop runs extensions with
+its built-in Node.js. Nothing to configure.
+
+## Other ways to install
+
+Needs Node.js 20 or newer. There is no npm package yet; it comes in 0.1.1.
+Until then these commands install straight from this GitHub repo.
 
 **Claude Code**
 
@@ -31,8 +48,9 @@ Needs Node.js 20 or newer.
 claude mcp add finalsprint -- npx -y github:allenwu-blip/finalsprint-mcp
 ```
 
-**Claude Desktop, Cursor and other clients** (add to the client's MCP config,
-for Claude Desktop `claude_desktop_config.json`, for Cursor `.cursor/mcp.json`):
+**Cursor and other clients** (add to the client's MCP config, for Cursor
+`.cursor/mcp.json`; Claude Desktop's `claude_desktop_config.json` takes the same
+block if you'd rather not use the installer):
 
 ```json
 {
@@ -137,6 +155,10 @@ FINALSPRINT_BASE_URL=http://localhost:8788 node test/smoke.mjs small.pdf big.pdf
 
 `test/smoke.mjs` drives the server over stdio like an AI client and makes one
 real project on the server you point it at.
+
+`scripts/pack-mcpb.sh` builds the Claude Desktop bundle
+(`dist/finalsprint-mcp-<version>.mcpb`) with production dependencies only and
+prints its SHA-256 for `server.json`.
 
 ## License
 

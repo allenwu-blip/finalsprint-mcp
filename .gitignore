@@ -2,3 +2,4 @@ node_modules/
 .fsmcp/
 *.log
 .DS_Store
+dist/

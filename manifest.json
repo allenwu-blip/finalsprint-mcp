@@ -1,0 +1,43 @@
+{
+  "manifest_version": "0.3",
+  "name": "finalsprint-mcp",
+  "display_name": "FinalSprint",
+  "version": "0.1.0",
+  "description": "Set up an exam review course from your own course files; returns one link to open it.",
+  "long_description": "Tell Claude the exam date and where your slides are. It checks the files on your computer, uploads the ones that work to FinalSprint, and gives you one link. Open it in your browser to get the free preview: the outline of the whole course and all of unit 1, with practice questions. The tools never start the AI on the server and never pay for anything.",
+  "author": {
+    "name": "allenwu-blip",
+    "url": "https://github.com/allenwu-blip"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/allenwu-blip/finalsprint-mcp"
+  },
+  "homepage": "https://finalsprint.pages.dev",
+  "documentation": "https://github.com/allenwu-blip/finalsprint-mcp#readme",
+  "support": "https://github.com/allenwu-blip/finalsprint-mcp/issues",
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/index.js"]
+    }
+  },
+  "tools": [
+    { "name": "finalsprint_check_files", "description": "Check course files against the upload rules. Nothing is uploaded." },
+    { "name": "finalsprint_create_project", "description": "Make one course for one exam (date, time, lesson language)." },
+    { "name": "finalsprint_upload_file", "description": "Upload one file the student agreed to upload." },
+    { "name": "finalsprint_get_claim_link", "description": "Get the link the student opens to get the course." },
+    { "name": "finalsprint_project_status", "description": "Files, whether the link was opened, outline and preview ready." }
+  ],
+  "keywords": ["exam", "final-exam", "study", "review", "flashcards", "practice-questions", "students"],
+  "license": "MIT",
+  "privacy_policies": ["https://finalsprint.pages.dev/privacy"],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}

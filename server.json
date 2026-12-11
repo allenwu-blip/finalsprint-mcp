@@ -11,10 +11,9 @@
   "version": "0.1.0",
   "packages": [
     {
-      "registryType": "npm",
-      "identifier": "finalsprint-mcp",
-      "version": "0.1.0",
-      "runtimeHint": "npx",
+      "registryType": "mcpb",
+      "identifier": "https://github.com/allenwu-blip/finalsprint-mcp/releases/download/v0.1.0/finalsprint-mcp-0.1.0.mcpb",
+      "fileSha256": "c17a456e92c9e1d076ffd29b6618a67016d5e16d97c56da882e9392d9f12017d",
       "transport": {
         "type": "stdio"
       },
